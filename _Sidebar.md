@@ -1,2 +1,2 @@
 # Model
-[Quest](Model/Quest.md)
+[Quest](https://github.com/JJMGlabs/JJMG_Quest_Manager/Quest)
