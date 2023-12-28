@@ -2,7 +2,7 @@ The JJMG Quest Manager was developed to allow both the creation of quests/tasks 
 
 The manager is designed with a few core principals which are applicable to all use cases:
 
-- The manager will allow developers or if required end users to use the Manager UI to create quests and in future control many other aspects of the game.
+- The manager will allow developers or if required end users access to a Manager UI to create quests and in future control many other aspects of the game.
 - The manager can be plugged into any application and provide a very flexible range of features.
 - The manager is compatible with most game engines or frameworks as a DLL e.g., Unity, Unreal, Godot.
 
@@ -27,6 +27,7 @@ A very limited number of packages were selected for the base solution, Newtonsof
 The Quest Manager model went though many iterations before deciding on the current structure. A structure compatible with simple json data files that could be compiled down to encrypt-able strings for security or stored in online mongo db is what prompted the single root Quest object with sub object structure. Each quest is a separate object which can contain requirements, prerequisites or measurements. The way this model is used can be explored from the Model Index.
 
 ### Manager UI
+The Manager UI is primarly intended to be used by developers to quickly arrange quests when developing a game. The UI is also designed to eventually allow simulation of the quests without having them run directly in the application.
 
 #### Use of Blazor with MAUI:
 Having already used C# for the front end it was originally intended to make the UI a traditional XML application but initial drafts showed that the most flexible approach would probably involve a more versatile framework. Blazor with MAUI was chosen since it allows of C# like the Manager UI and introduces html and css to handle styles which are more suited to expanding on the style. It also makes possible support for the UI across multiple platforms such as Web, Windows, Android and IOS. The use of a web framework makes migrating to others less difficult.

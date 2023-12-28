@@ -5,40 +5,40 @@ Constructor:
 Accepts an IOptions<DbConnectionOptions> parameter for configuring the database connection.
 If no JSON file location is specified, it uses app settings to determine the file path.
 
-SaveQuestDbChanges:
+SaveQuestDbChanges:     
 Serializes quest data and writes it to the specified JSON file.
 Creates a backup of the existing JSON file before saving changes.
 
-SaveDbBackup:
-Creates a backup of the existing JSON file.
+SaveDbBackup:       
+Creates a backup of the existing Database data prior to override.
 
-GetAllQuests:
+GetAllQuests:       
 Retrieves all quests from the JSON file.
 Creates the file if it doesn't exist.
 
-OverwriteAllQuests:
+OverwriteAllQuests:     
 Overwrites all quests with the provided list of quests.
 
-GetQuest:
+GetQuest:       
 Retrieves a specific quest based on its ID.
 
-UpdateQuest:
+UpdateQuest:        
 Updates a specific quest in the database.
 
-UpdateQuests:
+UpdateQuests:       
 Updates a list of quests in the database.
 
-CreateQuest:
+CreateQuest:        
 Creates a new quest with a generated ID.
 
-CreateQuests:
+CreateQuests:       
 Creates multiple quests with generated IDs.
 
-DeleteQuest:
+DeleteQuest:        
 Deletes a specific quest based on its ID.
 
-DeleteQuests:
+DeleteQuests:       
 Deletes a list of quests from the database.
 
-DeleteQuests:
+DeleteQuests:       
 Deletes quests based on an array of quest IDs.

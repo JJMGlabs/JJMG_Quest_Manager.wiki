@@ -35,19 +35,27 @@ GetAllFailedQuests:
 Retrieves all failed quests.
 
 #### Internal Methods
-UpdateInternalPrerequisite: Updates an internal quest prerequisite based on completion status.
+UpdateInternalPrerequisite:     
+ Updates an internal quest prerequisite based on completion status.
 
-MeasureQuestProgression: Measures quest progression based on measurement updates.
+MeasureQuestProgression:        
+Measures quest progression based on measurement updates.
 
-RepeatQuest: Initiates the repetition of a completed quest.
+RepeatQuest:        
+Initiates the repetition of a completed quest.
 
 ##### File Operations
-ReadPlayerQuestDataFromSaveFile: Reads player quest data from the JSON save file.
+ReadPlayerQuestDataFromSaveFile:        
+Reads player quest data from the JSON save file.
 
-SavePlayerQuestData: Saves player quest data to the JSON save file.
+SavePlayerQuestData:        
+Saves player quest data to the JSON save file.
 
-SaveBackupPlayerData: Creates a backup of the player's quest data.
+SaveBackupPlayerData:       
+Creates a backup of the player's quest data.
 
-ReadAllAvailableQuestsFromDb: Reads all available quests from the database.
+ReadAllAvailableQuestsFromDb:       
+Reads all available quests from the database.
 
-DbQuestToQuestProgressionMerge: Merges quests retrieved from the database with existing player quest data.
+DbQuestToQuestProgressionMerge:     
+Merges quests retrieved from the database with existing player quest data.
