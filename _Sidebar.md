@@ -1,4 +1,3 @@
-## [Home](https://github.com/JJMGlabs/JJMG_Quest_Manager/wiki/Home)
-
-### Model
-* [Quest](https://github.com/JJMGlabs/JJMG_Quest_Manager/wiki/Quest)
+### [Main Page](https://github.com/JJMGlabs/JJMG_Quest_Manager/wiki/Home)
+### [Core Quest Manager Index](https://github.com/JJMGlabs/JJMG_Quest_Manager/wiki/Quest-Manager-Index)
+### [Model](https://github.com/JJMGlabs/JJMG_Quest_Manager/wiki/Model-Index)
