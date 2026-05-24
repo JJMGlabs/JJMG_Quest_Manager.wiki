@@ -1,61 +1,38 @@
-The QuestProgressionManagerClient is designed to manage the progression of quests for a player. It interacts with quest data stored in a JSON file and merges it with quests retrieved from a database. Currently this manager utilizes Newtonsoft.Json for JSON serialization and deserialization though in future will be expanded to allow reading data from different locations.
+The QuestProgressionManagerClient manages the progression of quests for a player. It reads quest definitions from the database via the QuestManagerClientApi and merges them with the player's saved progression data.
 
-#### Methods
-Start:
-Reads player quest data from the save file.
-Reads all available quests from the database.
-Merges quests retrieved from the database with the existing player quest data.
-Saves player quest data to the save file.
+### Properties
+AutoSave: When true, player quest data is saved automatically after each update.
 
-Update:
-Measures quest progression based on the provided measurement updates.
-Updates quest prerequisites.
+### Methods
+Start: Reads player quest data from the save file, reads all available quests from the database via the client API, merges them (preserving player progression), and saves the result.
 
-AcceptQuestOutcomes:
-Retrieves quest outcomes for all complete quests.
+Update: Measures quest progression based on the provided measurement updates and evaluates prerequisites.
 
-UpdateQuestPrerequisite:
-Updates quest prerequisites based on the provided update.
-Supports updating prerequisites for a specific quest if an ID is provided.
-Quest Retrieval Methods
+AcceptQuestOutcomes: Returns all outcomes for completed quests and marks them as accepted so they are not returned again.
 
-GetQuestByID:
-Retrieves a quest by its ID.
+UpdateQuestPrerequisite: Updates quest prerequisites based on the provided value. Targets all quests if no ID is provided, or a specific quest if an ID is given.
 
-GetAllActiveQuests:
-Retrieves all active quests.
+RepeatQuest: Initiates the repetition of a completed quest, resetting its measurements for a new run.
 
-GetAllCompleteQuests:
-Retrieves all complete quests.
+GetQuestByID: Retrieves a quest by its ID.
 
-GetAllCurrentQuests:
-Retrieves all current quests.
+GetAllQuests: Retrieves all quests currently held in the player progression data.
 
-GetAllFailedQuests:
-Retrieves all failed quests.
+GetAllActiveQuests: Retrieves all quests in the ACTIVE state.
 
-#### Internal Methods
-UpdateInternalPrerequisite:     
- Updates an internal quest prerequisite based on completion status.
+GetAllCurrentQuests: Retrieves all quests in the CURRENT state.
 
-MeasureQuestProgression:        
-Measures quest progression based on measurement updates.
+GetAllCompleteQuests: Retrieves all quests in the COMPLETE state.
 
-RepeatQuest:        
-Initiates the repetition of a completed quest.
+GetAllFailedQuests: Retrieves all quests in the FAILED state.
 
-##### File Operations
-ReadPlayerQuestDataFromSaveFile:        
-Reads player quest data from the JSON save file.
+GetQuestsByState: Retrieves all quests matching the specified QuestState.
 
-SavePlayerQuestData:        
-Saves player quest data to the JSON save file.
+#### File Operations
+ReadPlayerQuestDataFromSaveFile: Reads player quest data from the JSON save file.
 
-SaveBackupPlayerData:       
-Creates a backup of the player's quest data.
+SavePlayerQuestData: Saves player quest data to the JSON save file.
 
-ReadAllAvailableQuestsFromDb:       
-Reads all available quests from the database.
+SaveBackupPlayerData: Creates a backup of the player's quest data before a write.
 
-DbQuestToQuestProgressionMerge:     
-Merges quests retrieved from the database with existing player quest data.
+DbQuestToQuestProgressionMerge: Merges quests from the database into existing player quest data, preserving player-side progression while accepting structural changes from the database.

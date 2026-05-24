@@ -1,44 +1,30 @@
-The IQuestDbConnection is essentially the blueprint for how a developer can connect to and manage a database. Currently the only implementation of this is the QuestDbConnection which interacts with quest data stored in a JSON file. It includes methods for saving changes, creating, updating, retrieving, and deleting quests.
+The IQuestDbConnection is essentially the blueprint for how a developer can connect to and manage a database. Currently the only implementation is QuestDbConnection which interacts with quest data stored in a JSON file.
+
+### Constructor
+Requires `IOptionsMonitor<DbConnectionOptions>` for configuration. The database path is always read from configuration — quests are cached in memory on first access and the cache is cleared automatically when configuration changes.
 
 ### Methods
-Constructor:
-Accepts an IOptions<DbConnectionOptions> parameter for configuring the database connection.
-If no JSON file location is specified, it uses app settings to determine the file path.
+SaveQuestDbChanges: Serializes quest data and writes it to the JSON file. Creates a `.Old.json` backup before each write.
 
-SaveQuestDbChanges:     
-Serializes quest data and writes it to the specified JSON file.
-Creates a backup of the existing JSON file before saving changes.
+SaveDbBackup: Creates a backup of the existing database data before an override.
 
-SaveDbBackup:       
-Creates a backup of the existing Database data prior to override.
+GetAllQuests: Retrieves all quests from the JSON file. Creates the file if it does not exist.
 
-GetAllQuests:       
-Retrieves all quests from the JSON file.
-Creates the file if it doesn't exist.
+OverwriteAllQuests: Replaces all quests in the database with the provided list.
 
-OverwriteAllQuests:     
-Overwrites all quests with the provided list of quests.
+GetQuest: Retrieves a specific quest by ID.
 
-GetQuest:       
-Retrieves a specific quest based on its ID.
+UpdateQuest: Updates a single quest in the database.
 
-UpdateQuest:        
-Updates a specific quest in the database.
+UpdateQuests: Updates a list of quests in the database.
 
-UpdateQuests:       
-Updates a list of quests in the database.
+CreateQuest: Creates a new quest with a generated ID.
 
-CreateQuest:        
-Creates a new quest with a generated ID.
+CreateQuests: Creates multiple quests with generated IDs.
 
-CreateQuests:       
-Creates multiple quests with generated IDs.
+DeleteQuest: Deletes a specific quest by ID.
 
-DeleteQuest:        
-Deletes a specific quest based on its ID.
+DeleteQuests: Deletes a list of quests from the database.
 
-DeleteQuests:       
-Deletes a list of quests from the database.
-
-DeleteQuests:       
-Deletes quests based on an array of quest IDs.
+### File Synchronisation
+Access to the JSON file is coordinated using a named `EventWaitHandle` (`JJMGquestDbWaitHandle`) so that multiple processes reading the same file do not conflict.
